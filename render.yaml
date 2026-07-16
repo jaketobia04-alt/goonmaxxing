@@ -1,0 +1,13 @@
+# Deploy full stack free on Render: https://render.com
+# New → Blueprint → connect this repo (or manual Web Service below)
+services:
+  - type: web
+    name: goonmax-live
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+    healthCheckPath: /api/health
